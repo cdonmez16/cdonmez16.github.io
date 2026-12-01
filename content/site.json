@@ -320,7 +320,7 @@
       "id": "achievements",
       "page": "home",
       "type": "achievements",
-      "visible": true,
+      "visible": false,
       "eyebrow": "Selected achievements",
       "title": "Research record at a glance",
       "intro": "",
