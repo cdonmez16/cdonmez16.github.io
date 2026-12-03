@@ -2120,21 +2120,6 @@
       ],
       "items": [
         {
-          "title": "Overview of an Agricultural Experiments Data Platform",
-          "event": "BonaRes Long-Term Field Experiments Workshop",
-          "place": "Müncheberg, Germany",
-          "date": "08 November 2022",
-          "image": "assets/uploads/2026/p1100436.jpg",
-          "attachments": [],
-          "buttons": [
-            {
-              "label": "Scientific Publications",
-              "url": "https://tools.bonares.de/media/bonares_series/Bonares_Series_2023_1_7ss0-zm41_V1.1.pdf",
-              "style": "ghost"
-            }
-          ]
-        },
-        {
           "title": "INVITED TALK: From Long-Term Field Experimentst o Reusable Knowledge: Connecting Data, Infrastructure and Analysis",
           "event": "Morrow Plots 150th-year Conference",
           "place": "University of Illinois Urbana-Champaign, USA",
@@ -2144,20 +2129,20 @@
           "buttons": []
         },
         {
-          "title": "KEYNOTE TALK: Long-term field experiments (meta)data platform: challenges and opportunities for networking and data reuse",
-          "event": "Centennial Meeting for Agricultural Experimentation in Poland",
-          "place": "Warsaw, Poland",
-          "date": "26 June 2026",
-          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-09-31-29.png",
-          "attachments": [],
-          "buttons": []
-        },
-        {
           "title": "HIGHLIGHT TALK: An open-access (meta)data platform for Long-Term Field Experiments to support soil monitoring and assessment",
           "event": "EU-Soils for Europe Conference",
           "place": "Coimbra, Portugal",
           "date": "10 September 2026",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-09-36-14.png",
+          "attachments": [],
+          "buttons": []
+        },
+        {
+          "title": "KEYNOTE TALK: Long-term field experiments (meta)data platform: challenges and opportunities for networking and data reuse",
+          "event": "Centennial Meeting for Agricultural Experimentation in Poland",
+          "place": "Warsaw, Poland",
+          "date": "26 June 2026",
+          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-09-31-29.png",
           "attachments": [],
           "buttons": []
         },
@@ -2232,6 +2217,21 @@
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-09-58-32.png",
           "attachments": [],
           "buttons": []
+        },
+        {
+          "title": "Overview of an Agricultural Experiments Data Platform",
+          "event": "BonaRes Long-Term Field Experiments Workshop",
+          "place": "Müncheberg, Germany",
+          "date": "08 November 2022",
+          "image": "assets/uploads/2026/p1100436.jpg",
+          "attachments": [],
+          "buttons": [
+            {
+              "label": "Scientific Publications",
+              "url": "https://tools.bonares.de/media/bonares_series/Bonares_Series_2023_1_7ss0-zm41_V1.1.pdf",
+              "style": "ghost"
+            }
+          ]
         },
         {
           "title": "Reusing agricultural and geospatial data for sustainable soil management",
