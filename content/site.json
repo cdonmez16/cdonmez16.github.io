@@ -1027,7 +1027,7 @@
       "buttons": [],
       "items": [
         {
-          "name": "GeoAI/ML-based agricultural/land suitability modelling",
+          "name": "SuitLTE-AI: GeoAI/ML-based agricultural/land suitability modelling",
           "role": "Methodology development & spatial modelling",
           "text": "Multi-criteria spatial suitability assessment combined with Random Forest machine learning to identify priority locations for agricultural experiments under current and future climates.",
           "tags": [
@@ -1039,7 +1039,12 @@
           "status": "Research-developed workflow",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-12-08-58.png",
           "featured": false,
-          "attachments": [],
+          "attachments": [
+            {
+              "label": "SuitLTE-AI",
+              "file": "https://cdonmez16.github.io/SuitLTE_ML/"
+            }
+          ],
           "buttons": [],
           "category": "Geospatial modelling, GeoAI & analytical workflows"
         },
