@@ -491,3 +491,13 @@ body[data-page="publications"] #main .pubgroup {
   animation: none !important;
   transition: none !important;
 }
+
+/* Optional tool video player */
+.tool-video-dialog{box-sizing:border-box;border:1px solid #597368;border-radius:16px;background:#14241e;color:#fff;padding:14px;width:min(94vw,calc((82dvh - 60px)*9/16 + 28px),420px);max-height:94dvh;overflow:auto;box-shadow:0 20px 70px #0008}
+.tool-video-dialog.is-horizontal{width:min(94vw,900px,calc((82dvh - 60px)*16/9 + 28px))}
+.tool-video-dialog::backdrop{background:#07120dcc;backdrop-filter:blur(4px)}
+.tool-video-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tool-video-head button{background:transparent;color:white;border:1px solid #82988b;border-radius:50%;width:36px;height:36px;flex-shrink:0;cursor:pointer;font-size:24px}
+.tool-video-player{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border:0;border-radius:8px}
+.is-horizontal .tool-video-player{aspect-ratio:16/9}
+.tool-video-button{cursor:pointer;font:inherit}
