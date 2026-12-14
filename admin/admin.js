@@ -229,7 +229,7 @@
   var SECTION_TYPES = { achievements:'Achievements', areas:'Research areas', features:'Featured contributions', practice:'Research to practice', selectedPubs:'Selected publications', timeline:'Timeline', text:'Text', about: 'About text', cards: 'Cards / supervision & mentoring', tools: 'Tools & platforms', projects: 'Projects', publications: 'Publications', teaching: 'Teaching', talks: 'Talks', news: 'News', contact: 'Contact' };
   var TEMPLATES = { networkItems: {name:'',logo:'',url:'',relationship:'',visible:true}, navigation:{label:'',url:'',style:'ghost'}, themes:{id:'',label:''}, achievements:{value:'',label:'',text:'',image:'',buttons:[]}, areas:{theme:'',title:'',text:'',methods:'',image:'',attachments:[],buttons:[]}, features:{title:'',category:'',featured:false,myRole:'',context:'',tags:[],image:'',attachments:[],buttons:[]}, practice:{icon:'',title:'',text:'',evidence:'',image:''}, timeline:{period:'',title:'',organization:'',text:'',image:'',attachments:[]},
     cards: { title: '', text: '', image: '', attachments: [], buttons: [] },
-    tools: { category: 'Research platforms', status: '', name: '', role: '', text: '', tags: [], image: '', featured: false, attachments: [], buttons: [] },
+    tools: { video: { source: 'none', mp4: '', youtube: '', label: 'Watch demo', format: 'vertical', visible: true }, category: 'Research platforms', status: '', name: '', role: '', text: '', tags: [], image: '', featured: false, attachments: [], buttons: [] },
     projects: { title: '', category: '', period: '', role: '', text: '', image: '', attachments: [], buttons: [] },
     publications: { year: String(new Date().getFullYear()), title: '', authors: '', venue: '', type: 'Article', doi: '', summary: '', image: '', attachments: [] },
     teaching: { course: '', institution: '', period: '', level: '', text: '', image: '', attachments: [], buttons: [] },
@@ -445,6 +445,27 @@
     return h('div', null, [wrap, addBtn]);
   }
 
+  function videoField(v) {
+    var defaults = {source:'none',mp4:'',youtube:'',label:'Watch demo',format:'vertical',visible:true};
+    Object.keys(defaults).forEach(function(k){if(!(k in v))v[k]=defaults[k];});
+    var path = h('input',{type:'text',value:v.mp4,placeholder:'Uploaded MP4 path'});
+    path.addEventListener('input',function(){v.mp4=path.value;markDirty();});
+    var upload = h('button',{type:'button',class:'btn btn--small',onclick:function(){
+      pickFiles('.mp4,video/mp4',false).then(function(fs){
+        if(!fs.length)return [];
+        if(!/\.mp4$/i.test(fs[0].name)||fs[0].size>20*1048576){toast('Choose an MP4 file up to 20 MB.','error');return [];}
+        upload.disabled=true;return uploadMany(fs).finally(function(){upload.disabled=false;});
+      }).then(function(r){if(r[0]){v.mp4=path.value=r[0].path;v.source='mp4';source.querySelector('select').value='mp4';markDirty();}});
+    }},'Upload MP4');
+    var source=selectField(v,'source',{none:'No video',mp4:'Uploaded MP4',youtube:'YouTube / Shorts'});
+    return h('fieldset',{class:'panel field--full'},[
+      h('legend',{class:'field__label',text:'Tool video (optional)'}),source,
+      h('div',{class:'field'},[h('span',{class:'field__label',text:'MP4 file (max 20 MB)'}),path,upload,
+        h('button',{type:'button',class:'btn btn--small btn--ghost',onclick:function(){v.mp4=path.value='';markDirty();}},'Remove MP4 link')]),
+      textField(v,'youtube'),textField(v,'label'),selectField(v,'format',{vertical:'Vertical (9:16)',horizontal:'Horizontal (16:9)'}),checkField(v,'visible'),
+      h('p',{class:'field__hint',text:'Paste a YouTube watch or Shorts URL, or upload MP4. Choose No video to disable. Removing a link does not delete the repository file. Publish changes when finished.'})]);
+  }
+
   /* Generic editor: turns any content object into a form. */
   function objectEditor(obj, opts) {
     opts = opts || {};
@@ -456,7 +477,8 @@
       if (skip.indexOf(key) >= 0) return;
       var v = obj[key];
       var isTitleKey = ['title', 'name', 'course', 'label', 'text', 'date'].indexOf(key) >= 0;
-      if (IMAGE.indexOf(key) >= 0) rest.appendChild(imageField(obj, key));
+      if (key === 'video' && opts.sectionType === 'tools' && v && typeof v === 'object') rest.appendChild(videoField(v));
+      else if (IMAGE.indexOf(key) >= 0) rest.appendChild(imageField(obj, key));
       else if (key === 'attachments') rest.appendChild(attachmentsField(obj));
       else if (BUTTONLIST.indexOf(key) >= 0) rest.appendChild(buttonListField(obj, key));
       else if (STRINGLIST.indexOf(key) >= 0 && Array.isArray(v)) grid.appendChild(stringListField(obj, key));
