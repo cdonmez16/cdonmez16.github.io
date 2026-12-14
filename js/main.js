@@ -274,6 +274,35 @@
     }).join('');
     return wrapSection(sec, head(sec) + '<ol class="tl">' + items + '</ol>');
   };
+  function videoSource(v) {
+    if (!v || v.visible === false) return null;
+    try {
+      if(v.source==='mp4' && v.mp4){var u=new URL(v.mp4,location.href);if(u.origin===location.origin && /\.mp4$/i.test(u.pathname))return {type:'mp4',url:u.href};}
+      if(v.source==='youtube' && v.youtube){var y=new URL(v.youtube), id='';
+        if(y.protocol!=='https:')return null;
+        if(y.hostname==='youtu.be')id=y.pathname.split('/')[1];
+        else if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].indexOf(y.hostname)>=0)id=y.searchParams.get('v')||(/^\/(shorts|embed|live)\//.test(y.pathname)?y.pathname.split('/')[2]:'');
+        if(/^[A-Za-z0-9_-]{11}$/.test(id))return {type:'youtube',url:'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1'};
+      }
+    }catch(e){} return null;
+  }
+  function toolVideo(it){var v=it.video, src=videoSource(v);if(!src)return '';
+    return '<div class="btn-row"><button type="button" class="btn btn--ghost tool-video-button" data-video-type="'+src.type+'" data-video-url="'+esc(src.url)+'" data-video-format="'+(v.format==='horizontal'?'horizontal':'vertical')+'" data-video-title="'+esc(it.name)+'">&#9654; '+esc(v.label||'Watch demo')+'</button></div>';
+  }
+  document.addEventListener('click',function(e){var trigger=e.target.closest('.tool-video-button');if(!trigger)return;
+    var d=document.createElement('dialog');d.className='tool-video-dialog '+(trigger.dataset.videoFormat==='horizontal'?'is-horizontal':'');
+    d.setAttribute('aria-label',trigger.dataset.videoTitle+' video');
+    var head=document.createElement('div');head.className='tool-video-head';
+    var title=document.createElement('strong');title.textContent=trigger.dataset.videoTitle;
+    var close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close video');close.onclick=function(){d.close();};head.append(title,close);d.append(head);
+    var player=document.createElement(trigger.dataset.videoType==='youtube'?'iframe':'video');player.className='tool-video-player';
+    if(player.tagName==='IFRAME'){player.title=trigger.dataset.videoTitle;player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';}
+    else{player.controls=true;player.autoplay=true;player.playsInline=true;player.setAttribute('controlslist','nodownload');player.addEventListener('contextmenu',function(ev){ev.preventDefault();});}
+    player.src=trigger.dataset.videoUrl;d.append(player);document.body.append(d);
+    d.addEventListener('close',function(){if(player.tagName==='VIDEO'){player.pause();player.removeAttribute('src');player.load();}d.remove();trigger.focus();});
+    d.addEventListener('click',function(ev){if(ev.target===d)d.close();});d.showModal();close.focus();
+  });
+
   R.tools = function (sec) {
     if(PAGE==='tools' && !sec._grouped){ var groups=[]; list(sec.items).forEach(function(it){var k=it.category||'Research platforms';if(groups.indexOf(k)<0)groups.push(k);}); if(groups.length) return groups.map(function(k,i){return R.tools(Object.assign({},sec,{_grouped:true,id:i?sec.id+'-'+i:sec.id,title:i===0?(sec.title||k):k,eyebrow: i===0?sec.eyebrow:'',intro:i===0?sec.intro:'',items:list(sec.items).filter(function(it){return (it.category||'Research platforms')===k;})}));}).join(''); } 
     var items = list(sec.items).map(function (it) {
@@ -283,7 +312,7 @@
         media(it.image, 'tool__media', it.name, it.name, { dark: featured }) +
         '<div class="tool__body">' + (has(it.status) ? '<div class="kicker">' + esc(it.status) + '</div>' : '') + (has(it.role) ? '<div class="kicker">' + esc(it.role) + '</div>' : '') +
         '<h3 class="lift__title">' + esc(it.name) + '</h3><p>' + inline(it.text) + '</p>' + tags +
-        files(it.attachments) + buttons(it.buttons) + '</div></article>';
+        files(it.attachments) + buttons(it.buttons) + toolVideo(it) + '</div></article>';
     }).join('');
     return wrapSection(sec, head(sec) + '<div class="tools">' + items + '</div>');
   };
