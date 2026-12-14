@@ -278,9 +278,26 @@
       "label": "Scientific Tools & Infrastructures",
       "file": "scientific-tools.html",
       "eyebrow": "Prof.Dr. Cenk Dönmez",
-      "title": "Advancing environmental research and spatial decision-making through geospatial technologies",
-      "intro": "I develop and apply scientific tools, geospatial technologies and research data infrastructures, combining GIS, remote sensing, artificial intelligence and environmental modelling to address challenges in soil, agriculture and landscape research supporting sustainable management",
-      "image": ""
+      "title": "GIS × AI: Advancing environmental/agricultural research through spatial intelligence",
+      "intro": "# GIS × AI: From spatial data to scientific discovery\n\nI develop scientific tools, interactive dashboards, ArcGIS Pro toolboxes, QGIS plugins and GIS × AI pipelines integrating Agentic GIS, GeoAI, ML and spatial modelling, supporting sustainable soil, agricultural and landscape management.",
+      "image": "",
+      "buttons": [
+        {
+          "label": "Research infrastructures ↓",
+          "url": "#infrastructure",
+          "style": "ghost"
+        },
+        {
+          "label": "Geospatial modelling ↓",
+          "url": "#geospatial-workflows",
+          "style": "ghost"
+        },
+        {
+          "label": "Software & technologies ↓",
+          "url": "#software-technologies",
+          "style": "ghost"
+        }
+      ]
     },
     "consultancy": {
       "label": "Consultancy",
