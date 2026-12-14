@@ -852,7 +852,15 @@
             }
           ],
           "category": "Research platforms & data infrastructures",
-          "status": "Operational decision-making platform"
+          "status": "Operational decision-making platform",
+          "video": {
+            "source": "none",
+            "mp4": "",
+            "youtube": "",
+            "label": "Watch demo",
+            "format": "vertical",
+            "visible": true
+          }
         },
         {
           "name": "SoilWise catalogue",
@@ -1046,7 +1054,15 @@
             }
           ],
           "buttons": [],
-          "category": "Geospatial modelling, GeoAI & analytical workflows"
+          "category": "Geospatial modelling, GeoAI & analytical workflows",
+          "video": {
+            "source": "mp4",
+            "mp4": "assets/uploads/2026/suitlte-ai-short-v2-2.mp4",
+            "youtube": "",
+            "label": "Watch demo",
+            "format": "vertical",
+            "visible": true
+          }
         },
         {
           "name": "Spatial representativeness & research gap mapping",
