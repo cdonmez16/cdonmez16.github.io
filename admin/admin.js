@@ -232,7 +232,7 @@
     tools: { video: { source: 'none', mp4: '', youtube: '', label: 'Watch demo', format: 'vertical', visible: true }, category: 'Research platforms', status: '', name: '', role: '', text: '', tags: [], image: '', featured: false, attachments: [], buttons: [] },
     projects: { title: '', category: '', period: '', role: '', text: '', image: '', attachments: [], buttons: [] },
     publications: { year: String(new Date().getFullYear()), title: '', authors: '', venue: '', type: 'Article', doi: '', summary: '', image: '', attachments: [] },
-    teaching: { course: '', institution: '', period: '', level: '', text: '', image: '', attachments: [], buttons: [] },
+    teaching: { videos: [], course: '', institution: '', period: '', level: '', text: '', image: '', attachments: [], buttons: [] },
     talks: { title: '', event: '', place: '', date: '', image: '', attachments: [], buttons: [] },
     news: { date: '', text: '', image: '', attachments: [], buttons: [] }
   };
@@ -445,8 +445,8 @@
     return h('div', null, [wrap, addBtn]);
   }
 
-  function videoField(v) {
-    var defaults = {source:'none',mp4:'',youtube:'',label:'Watch demo',format:'vertical',visible:true};
+  function videoField(v, lecture) {
+    var defaults = {source:'none',mp4:'',youtube:'',label:lecture?'Watch lecture short':'Watch demo',format:'vertical',visible:true};
     Object.keys(defaults).forEach(function(k){if(!(k in v))v[k]=defaults[k];});
     var path = h('input',{type:'text',value:v.mp4,placeholder:'Uploaded MP4 path'});
     path.addEventListener('input',function(){v.mp4=path.value;markDirty();});
@@ -459,11 +459,28 @@
     }},'Upload MP4');
     var source=selectField(v,'source',{none:'No video',mp4:'Uploaded MP4',youtube:'YouTube / Shorts'});
     return h('fieldset',{class:'panel field--full'},[
-      h('legend',{class:'field__label',text:'Tool video (optional)'}),source,
+      h('legend',{class:'field__label',text:lecture?'Lecture video':'Tool video (optional)'}),lecture?textField(v,'title'):null,source,
       h('div',{class:'field'},[h('span',{class:'field__label',text:'MP4 file (max 20 MB)'}),path,upload,
         h('button',{type:'button',class:'btn btn--small btn--ghost',onclick:function(){v.mp4=path.value='';markDirty();}},'Remove MP4 link')]),
-      textField(v,'youtube'),textField(v,'label'),selectField(v,'format',{vertical:'Vertical (9:16)',horizontal:'Horizontal (16:9)'}),checkField(v,'visible'),
+      textField(v,'youtube'),textField(v,'label'),lecture?textField(v,'duration'):null,selectField(v,'format',{vertical:'Vertical (9:16)',horizontal:'Horizontal (16:9)'}),checkField(v,'visible'),
       h('p',{class:'field__hint',text:'Paste a YouTube watch or Shorts URL, or upload MP4. Choose No video to disable. Removing a link does not delete the repository file. Publish changes when finished.'})]);
+  }
+
+  function lectureVideos(obj) {
+    var wrap=h('div',{class:'field--full'});
+    function draw(){
+      wrap.innerHTML='';
+      wrap.appendChild(h('h3',{text:'Lecture videos (optional)'}));
+      obj.videos.forEach(function(v,i){
+        var controls=h('div',{class:'btn-row'},[
+          h('button',{type:'button',class:'btn btn--small',onclick:function(){if(i>0){obj.videos.splice(i-1,0,obj.videos.splice(i,1)[0]);markDirty();draw();}}},'Move up'),
+          h('button',{type:'button',class:'btn btn--small',onclick:function(){if(i<obj.videos.length-1){obj.videos.splice(i+1,0,obj.videos.splice(i,1)[0]);markDirty();draw();}}},'Move down'),
+          h('button',{type:'button',class:'btn btn--small btn--ghost',onclick:function(){if(confirm('Remove this video link?')){obj.videos.splice(i,1);markDirty();draw();}}},'Remove video')]);
+        wrap.appendChild(h('div',{class:'panel'},[videoField(v,true),controls]));
+      });
+      wrap.appendChild(h('button',{type:'button',class:'btn btn--primary',onclick:function(){obj.videos.push({title:'',duration:'',source:'none',mp4:'',youtube:'',label:'Watch lecture short',format:'vertical',visible:true});markDirty();draw();}},'+ Add lecture video'));
+    }
+    draw();return wrap;
   }
 
   /* Generic editor: turns any content object into a form. */
@@ -477,7 +494,8 @@
       if (skip.indexOf(key) >= 0) return;
       var v = obj[key];
       var isTitleKey = ['title', 'name', 'course', 'label', 'text', 'date'].indexOf(key) >= 0;
-      if (key === 'video' && opts.sectionType === 'tools' && v && typeof v === 'object') rest.appendChild(videoField(v));
+      if (key === 'videos' && opts.sectionType === 'teaching' && opts.onTitle && Array.isArray(v)) rest.appendChild(lectureVideos(obj));
+      else if (key === 'video' && opts.sectionType === 'tools' && v && typeof v === 'object') rest.appendChild(videoField(v));
       else if (IMAGE.indexOf(key) >= 0) rest.appendChild(imageField(obj, key));
       else if (key === 'attachments') rest.appendChild(attachmentsField(obj));
       else if (BUTTONLIST.indexOf(key) >= 0) rest.appendChild(buttonListField(obj, key));
