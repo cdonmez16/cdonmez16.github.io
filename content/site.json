@@ -38,7 +38,7 @@
       "style": "ghost"
     },
     {
-      "label": "Developed Tools",
+      "label": "Developed Tools & Platforms",
       "url": "scientific-tools.html",
       "style": "ghost"
     },
@@ -283,12 +283,12 @@
       "image": "",
       "buttons": [
         {
-          "label": "Research infrastructures ↓",
+          "label": "Research Data & Decision-Making Platforms ↓",
           "url": "#infrastructure",
           "style": "ghost"
         },
         {
-          "label": "Geospatial modelling ↓",
+          "label": "Geospatial Intelligence & Modelling ↓",
           "url": "#geospatial-workflows",
           "style": "ghost"
         },
