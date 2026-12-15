@@ -1861,7 +1861,19 @@
           "text": "GIS-supported spatial planning and multi-criteria site suitability analysis, including participatory web-based decision support for natural-resource decisions.",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-12-11-23.png",
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "videos": [
+            {
+              "title": "",
+              "duration": "",
+              "source": "mp4",
+              "mp4": "assets/uploads/2026/gis-ai-lecture-humboldt.mp4",
+              "youtube": "",
+              "label": "Watch lecture short",
+              "format": "vertical",
+              "visible": true
+            }
+          ]
         },
         {
           "course": "GIS in Sustainable Land Use Planning: Connecting Spatial Thinking and Stakeholder-Informed Decisions",
@@ -1871,7 +1883,8 @@
           "text": "Academic lecture delivered as part of a W2 professorial appointment procedure, exploring the integration of GIS, spatial modelling and participatory approaches in sustainable land use planning.",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-20-55-42-mwv4z0cx.png",
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "videos": []
         },
         {
           "course": "Geographic Information Systems in Municipal Environmental Planning",
