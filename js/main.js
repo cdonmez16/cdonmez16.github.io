@@ -289,6 +289,14 @@
   function toolVideo(it){var v=it.video, src=videoSource(v);if(!src)return '';
     return '<div class="btn-row"><button type="button" class="btn btn--ghost tool-video-button" data-video-type="'+src.type+'" data-video-url="'+esc(src.url)+'" data-video-format="'+(v.format==='horizontal'?'horizontal':'vertical')+'" data-video-title="'+esc(it.name)+'">&#9654; '+esc(v.label||'Watch demo')+'</button></div>';
   }
+  function lectureVideos(it){
+    var clips=list(it.videos).map(function(v){var src=videoSource(v);if(!src)return '';
+      var title=v.title||it.course||'Lecture video';
+      var label=v.label||'Watch lecture short';
+      return '<button type="button" class="btn btn--ghost btn--small tool-video-button" data-video-type="'+src.type+'" data-video-url="'+esc(src.url)+'" data-video-format="'+(v.format==='horizontal'?'horizontal':'vertical')+'" data-video-title="'+esc(title)+'" aria-label="'+esc(label+': '+title)+'">&#9654; '+esc(label)+(v.title?' · '+esc(v.title):'')+(v.duration?' ('+esc(v.duration)+')':'')+'</button>';
+    }).join('');
+    return clips?'<div class="btn-row">'+clips+'</div>':'';
+  }
   document.addEventListener('click',function(e){var trigger=e.target.closest('.tool-video-button');if(!trigger)return;
     var d=document.createElement('dialog');d.className='tool-video-dialog '+(trigger.dataset.videoFormat==='horizontal'?'is-horizontal':'');
     d.setAttribute('aria-label',trigger.dataset.videoTitle+' video');
@@ -332,7 +340,7 @@
         '<div class="course__body">' + (has(it.level) ? '<span class="course__level">' + esc(it.level) + '</span>' : '') +
         '<h3 class="lift__title">' + esc(it.course) + '</h3>' +
         '<div class="course__where">' + esc([it.institution, it.period].filter(has).join(' · ')) + '</div>' +
-        '<p>' + inline(it.text) + '</p>' + files(it.attachments) + buttons(it.buttons, 'btn--small') + '</div></article>';
+        '<p>' + inline(it.text) + '</p>' + files(it.attachments) + buttons(it.buttons, 'btn--small') + lectureVideos(it) + '</div></article>';
     }).join('');
     return wrapSection(sec, head(sec) + '<div class="teach">' + items + '</div>');
   };
