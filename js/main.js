@@ -578,7 +578,7 @@
     } catch (e) { /* fall through to published content */ }
   }
   if (window.SITE_CONTENT) { render(window.SITE_CONTENT); return; }
-  fetch('content/site.json', { cache: 'no-cache' })
+  fetch('content/site.json' + (PAGE === 'teaching' ? '?v=' + Date.now() : ''), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function () { showError('Content could not be loaded. If you opened this file directly from your computer, run it through GitHub Pages or a local web server instead.'); });
