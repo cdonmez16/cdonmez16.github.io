@@ -1864,12 +1864,12 @@
           "buttons": [],
           "videos": [
             {
-              "title": "Lecture intro video",
+              "title": "",
               "duration": "",
               "source": "mp4",
               "mp4": "assets/uploads/2026/gis-ai-lecture-humboldt.mp4",
               "youtube": "",
-              "label": "Watch lecture short",
+              "label": "Watch lecture short video",
               "format": "vertical",
               "visible": true
             }
