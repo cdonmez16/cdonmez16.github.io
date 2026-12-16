@@ -1004,7 +1004,15 @@
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-11-53-11-mwul8k83.png",
           "featured": false,
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "video": {
+            "source": "mp4",
+            "mp4": "assets/uploads/2026/lte2ll-cinematic-demo-final.mp4",
+            "youtube": "",
+            "label": "Watch demo",
+            "format": "vertical",
+            "visible": true
+          }
         },
         {
           "category": "Research platforms & data infrastructures",
