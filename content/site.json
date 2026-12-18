@@ -33,6 +33,11 @@
       "style": "ghost"
     },
     {
+      "label": "Training",
+      "url": "training.html",
+      "style": "ghost"
+    },
+    {
       "label": "Presentations",
       "url": "talks.html",
       "style": "ghost"
@@ -259,12 +264,55 @@
       "image": ""
     },
     "teaching": {
-      "label": "",
+      "label": "Teaching & mentoring",
       "file": "teaching.html",
       "eyebrow": "Prof.Dr.Cenk Dönmez",
       "title": "Teaching & mentoring",
-      "intro": "University teaching, practical training and research supervision across GIS, remote sensing, environmental modelling, landscape planning and geospatial intelligence.",
-      "image": ""
+      "intro": "University teaching and research supervision across GIS, remote sensing, environmental modelling, landscape planning and geospatial science.",
+      "image": "",
+      "buttons": [
+        {
+          "label": "University teaching ↓",
+          "url": "#university-teaching",
+          "style": "ghost"
+        },
+        {
+          "label": "Supervision & mentoring ↓",
+          "url": "#supervision-mentoring",
+          "style": "ghost"
+        },
+        {
+          "label": "Professional training & workshops",
+          "url": "training.html",
+          "style": "ghost"
+        }
+      ]
+    },
+    "training": {
+      "label": "Training & workshops",
+      "file": "training.html",
+      "eyebrow": "Professional development",
+      "title": "Professional training & workshops",
+      "intro": "Research-based, hands-on training in GIS × AI, spatial modelling and scientific tool development. I design adaptable workshops for research teams, universities, public institutions and professional audiences, linking scientific methods with practical geospatial applications.",
+      "image": "",
+      "buttons": [
+        {
+          "label": "Hands-on workshops ↓",
+          "url": "#hands-on-workshops",
+          "style": "ghost"
+        },
+        {
+          "label": "Seminars & tailored courses ↓",
+          "url": "#professional-training",
+          "style": "ghost"
+        },
+        {
+          "label": "Training enquiries ↓",
+          "url": "#training-enquiries",
+          "style": "ghost"
+        }
+      ],
+      "description": "Hands-on professional training in GIS, GeoAI, machine learning, soil carbon modelling and scientific geospatial application development."
     },
     "talks": {
       "label": "Talks & Outreach",
@@ -1997,13 +2045,137 @@
       ]
     },
     {
+      "id": "hands-on-workshops",
+      "page": "training",
+      "type": "workshops",
+      "visible": true,
+      "eyebrow": "",
+      "title": "Hands-on workshops",
+      "intro": "Proposed workshop formats, available by arrangement. Content and depth can be tailored to the participants’ background and research needs.",
+      "image": "",
+      "attachments": [],
+      "buttons": [],
+      "items": [
+        {
+          "title": "AI-Assisted GIS for Sustainable Agricultural Planning",
+          "visible": true,
+          "duration": "Half-day · 3–4 hours",
+          "level": "Introductory–intermediate",
+          "delivery": "Online or on-site · by arrangement",
+          "targetGroups": "Researchers, GIS analysts, soil and agricultural scientists, landscape planners and postgraduate students.",
+          "text": "Explore how GIS, multi-criteria decision analysis (MCDA), Random Forest and expert knowledge can support the prioritisation of long-term agricultural experiments under changing environmental conditions. Work directly with SuitLTE-AI and European spatial data.",
+          "learningOutcomes": [
+            "Combine environmental layers and apply participatory weighting.",
+            "Compare MCDA and Random Forest outputs; interpret suitability and climate scenarios.",
+            "Use an AI-assisted GIS workflow to explore research priorities and explain spatial decisions."
+          ],
+          "practicalOutcome": "An interactive suitability assessment, with map-based results and a documented set of modelling choices.",
+          "prerequisites": "Basic GIS or environmental research knowledge is helpful; coding is not required for the guided exercises.",
+          "image": "assets/uploads/2026/ekran-resmi-2026-11-28-15-18-32.png",
+          "videos": [
+            {
+              "source": "mp4",
+              "mp4": "assets/uploads/2026/suitlte-ai-short-v2-2-mxnqykjl.mp4",
+              "youtube": "",
+              "label": "Watch tool demo",
+              "format": "vertical",
+              "visible": true,
+              "title": "SuitLTE-AI",
+              "duration": ""
+            }
+          ],
+          "attachments": [],
+          "buttons": [
+            {
+              "label": "Enquire about this workshop",
+              "url": "mailto:cenk.doenmez@zalf.de?subject=Workshop%20enquiry%3A%20AI-Assisted%20GIS%20for%20Sustainable%20Agricultural%20Planning",
+              "style": "primary"
+            },
+            {
+              "label": "Explore SuitLTE-AI",
+              "url": "https://cdonmez16.github.io/SuitLTE-AI/",
+              "style": "ghost"
+            }
+          ]
+        },
+        {
+          "title": "Interactive Soil Carbon Modelling",
+          "visible": true,
+          "duration": "Focused workshop · 2–3 hours",
+          "level": "Introductory–intermediate",
+          "delivery": "Online or on-site · by arrangement",
+          "targetGroups": "Soil and agricultural scientists, environmental consultants, sustainability professionals and postgraduate students.",
+          "text": "Use RothC-based interactive modelling to explore the response of soil organic carbon to climate, soil properties and agricultural management. Connect process-based model assumptions to practical scenario assessment.",
+          "learningOutcomes": [
+            "Understand soil carbon pools, turnover and key model inputs.",
+            "Explore the sensitivity of soil carbon trajectories to management and climate parameters.",
+            "Compare scenarios and interpret model results, assumptions and limitations."
+          ],
+          "practicalOutcome": "A comparative scenario assessment of soil organic carbon trajectories and an interpretation of the key drivers.",
+          "prerequisites": "Basic soil or environmental science knowledge is helpful.",
+          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-11-42-31.png",
+          "videos": [
+            {
+              "title": "Soil carbon modelling",
+              "duration": "",
+              "source": "mp4",
+              "mp4": "assets/uploads/2026/rothc-shorts-ep1-preview.mp4",
+              "youtube": "",
+              "label": "Watch short video",
+              "format": "vertical",
+              "visible": true
+            }
+          ],
+          "attachments": [],
+          "buttons": [
+            {
+              "label": "Enquire about this workshop",
+              "url": "mailto:cenk.doenmez@zalf.de?subject=Workshop%20enquiry%3A%20Interactive%20Soil%20Carbon%20Modelling",
+              "style": "primary"
+            }
+          ]
+        },
+        {
+          "title": "Building Scientific GIS × AI Applications",
+          "visible": true,
+          "duration": "Intensive workshop · 5–6 hours",
+          "level": "Intermediate",
+          "delivery": "Online or on-site · by arrangement",
+          "targetGroups": "Research teams, GIS professionals, doctoral researchers and research software developers.",
+          "text": "Work through the development of a scientific geospatial application, from a research question and spatial data to a reproducible interactive tool. Explore how AI-assisted development can complement established GIS and programming workflows.",
+          "learningOutcomes": [
+            "Design an analytical pipeline and prepare geospatial inputs for a web application.",
+            "Integrate spatial analysis, visualisation and AI-assisted development with scientific validation.",
+            "Organise a reproducible project and explore publishing via GitHub Pages."
+          ],
+          "practicalOutcome": "A guided prototype of an interactive scientific GIS application, with a clear workflow and reproducibility notes.",
+          "prerequisites": "Basic GIS and familiarity with data workflows; introductory programming experience is useful.",
+          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-11-29-06.png",
+          "videos": [],
+          "attachments": [],
+          "buttons": [
+            {
+              "label": "Enquire about this workshop",
+              "url": "mailto:cenk.doenmez@zalf.de?subject=Workshop%20enquiry%3A%20Building%20Scientific%20GIS%20%C3%97%20AI%20Applications",
+              "style": "primary"
+            },
+            {
+              "label": "See developed tools",
+              "url": "scientific-tools.html",
+              "style": "ghost"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "professional-training",
-      "page": "teaching",
+      "page": "training",
       "type": "teaching",
       "visible": true,
       "eyebrow": "",
-      "title": "Courses & professional training",
-      "intro": "Flexible training concepts for research institutes, universities, organisations and professional audiences. These are offerings, not a record of completed courses.",
+      "title": "Seminars & tailored training",
+      "intro": "Additional training formats and topics for research institutes, universities, organisations and professional audiences. These are adaptable offerings, not a record of completed courses.",
       "image": "",
       "attachments": [],
       "buttons": [],
@@ -2016,7 +2188,8 @@
           "text": "Introduction to GIS and AI, spatial data management, AI-assisted GIS pipelines, practical exercises and responsible use of geospatial models. Can be adapted to soil, agriculture and environmental applications.",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-13-43-15.png",
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "videos": []
         },
         {
           "course": "Geospatial intelligence for soil and agricultural research",
@@ -2026,7 +2199,8 @@
           "text": "An accessible overview of how GIS, spatial modelling and AI support soil and agricultural research, with examples from long-term field experiments and data infrastructures.",
           "image": "",
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "videos": []
         },
         {
           "course": "Spatial data, modelling and AI for environmental decisions",
@@ -2036,7 +2210,27 @@
           "text": "Applied GIS, remote sensing, environmental modelling and multi-criteria decision analysis, including contextualisation of long-term experimental evidence and participatory approaches.",
           "image": "assets/uploads/2026/ekran-resmi-2026-11-24-13-43-47.png",
           "attachments": [],
-          "buttons": []
+          "buttons": [],
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "training-enquiries",
+      "page": "training",
+      "type": "text",
+      "visible": true,
+      "eyebrow": "",
+      "title": "Arrange a workshop",
+      "intro": "",
+      "body": "Training can be organised as a short seminar, half-day workshop or intensive hands-on course, online or on-site. I can adapt the examples, data and technical depth to your group’s needs. To discuss a session, please share your organisation, intended audience, preferred format and main learning goals.",
+      "image": "",
+      "attachments": [],
+      "buttons": [
+        {
+          "label": "Discuss a training session",
+          "url": "mailto:cenk.doenmez@zalf.de?subject=Professional%20training%20enquiry",
+          "style": "primary"
         }
       ]
     },
