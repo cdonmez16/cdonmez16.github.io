@@ -289,10 +289,10 @@
   function toolVideo(it){var v=it.video, src=videoSource(v);if(!src)return '';
     return '<div class="btn-row"><button type="button" class="btn btn--ghost tool-video-button" data-video-type="'+src.type+'" data-video-url="'+esc(src.url)+'" data-video-format="'+(v.format==='horizontal'?'horizontal':'vertical')+'" data-video-title="'+esc(it.name)+'">&#9654; '+esc(v.label||'Watch demo')+'</button></div>';
   }
-  function lectureVideos(it){
+  function lectureVideos(it, training){
     var clips=list(it.videos).map(function(v){var src=videoSource(v);if(!src)return '';
-      var title=v.title||it.course||'Lecture video';
-      var label=v.label||'Watch lecture short';
+      var title=v.title||it.course||it.title||(training?'Training video':'Lecture video');
+      var label=v.label||(training?'Watch training video':'Watch lecture short');
       return '<button type="button" class="btn btn--ghost btn--small tool-video-button" data-video-type="'+src.type+'" data-video-url="'+esc(src.url)+'" data-video-format="'+(v.format==='horizontal'?'horizontal':'vertical')+'" data-video-title="'+esc(title)+'" aria-label="'+esc(label+': '+title)+'">&#9654; '+esc(label)+(v.title?' · '+esc(v.title):'')+(v.duration?' ('+esc(v.duration)+')':'')+'</button>';
     }).join('');
     return clips?'<div class="btn-row">'+clips+'</div>':'';
@@ -340,9 +340,29 @@
         '<div class="course__body">' + (has(it.level) ? '<span class="course__level">' + esc(it.level) + '</span>' : '') +
         '<h3 class="lift__title">' + esc(it.course) + '</h3>' +
         '<div class="course__where">' + esc([it.institution, it.period].filter(has).join(' · ')) + '</div>' +
-        '<p>' + inline(it.text) + '</p>' + files(it.attachments) + buttons(it.buttons, 'btn--small') + lectureVideos(it) + '</div></article>';
+        '<p>' + inline(it.text) + '</p>' + files(it.attachments) + buttons(it.buttons, 'btn--small') + lectureVideos(it, PAGE === 'training') + '</div></article>';
     }).join('');
     return wrapSection(sec, head(sec) + '<div class="teach">' + items + '</div>');
+  };
+  R.workshops = function (sec) {
+    function detail(label, value) {
+      return has(value) ? '<div class="workshop__detail"><h4>' + esc(label) + '</h4><p>' + inline(value) + '</p></div>' : '';
+    }
+    var items = list(sec.items).filter(function (it) { return it && it.visible !== false; }).map(function (it) {
+      var outcomes = list(it.learningOutcomes).filter(has);
+      var meta = [it.duration, it.level, it.delivery].filter(has);
+      return '<article class="lift course workshop reveal">' +
+        media(it.image, 'workshop__media', it.title, it.title, { noPlaceholder: true }) +
+        '<div class="course__body workshop__body">' +
+        '<div class="workshop__meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
+        '<h3 class="lift__title">' + esc(it.title) + '</h3>' +
+        (has(it.text) ? '<p class="workshop__aim">' + inline(it.text) + '</p>' : '') +
+        detail('Who it is for', it.targetGroups) +
+        (outcomes.length ? '<div class="workshop__detail"><h4>What you will learn</h4><ul>' + outcomes.map(function (o) { return '<li>' + inline(o) + '</li>'; }).join('') + '</ul></div>' : '') +
+        detail('Practical outcome', it.practicalOutcome) + detail('Prerequisites', it.prerequisites) +
+        '<div class="workshop__actions">' + files(it.attachments) + buttons(it.buttons, 'btn--small') + lectureVideos(it, true) + '</div></div></article>';
+    }).join('');
+    return wrapSection(sec, head(sec) + '<div class="workshops">' + items + '</div>');
   };
   R.talks = function (sec) {
     var items = list(sec.items).map(function (it) {
@@ -427,7 +447,7 @@
     if (PAGE !== 'home' && has(pageInfo.title)) document.title = pageInfo.title + ' — ' + (site.name || '');
     else document.title = site.title || site.name || document.title;
     var md = document.querySelector('meta[name="description"]');
-    if (md && site.description) md.setAttribute('content', site.description);
+    if (md && (pageInfo.description || site.description)) md.setAttribute('content', pageInfo.description || site.description);
 
     document.querySelectorAll('[data-bind]').forEach(function (el) {
       var v = get(data, el.getAttribute('data-bind'));
@@ -483,6 +503,16 @@
         var toolButtons = Array.isArray(pageInfo.buttons) ? pageInfo.buttons : [{"label": "Research infrastructures ↓", "url": "#infrastructure", "style": "ghost"}, {"label": "Geospatial modelling ↓", "url": "#geospatial-workflows", "style": "ghost"}, {"label": "Software & technologies ↓", "url": "#software-technologies", "style": "ghost"}];
         toolNav.innerHTML = toolButtons.filter(function(b) { return b && (!String(b.url || '').startsWith('#') || document.getElementById(String(b.url).slice(1))); }).map(function(b) { return button(b); }).join('');
         toolNav.parentElement.hidden = !toolNav.innerHTML;
+      }
+    }
+
+    if (PAGE === 'teaching' || PAGE === 'training') {
+      var jumpNav = slot('section.buttons');
+      if (jumpNav) {
+        jumpNav.innerHTML = list(pageInfo.buttons).filter(function (b) {
+          return b && (!String(b.url || '').startsWith('#') || document.getElementById(String(b.url).slice(1)));
+        }).map(function (b) { return button(b); }).join('');
+        jumpNav.parentElement.hidden = !jumpNav.innerHTML;
       }
     }
 
@@ -578,7 +608,7 @@
     } catch (e) { /* fall through to published content */ }
   }
   if (window.SITE_CONTENT) { render(window.SITE_CONTENT); return; }
-  fetch('content/site.json' + (PAGE === 'teaching' ? '?v=' + Date.now() : ''), { cache: 'no-store' })
+  fetch('content/site.json' + ((PAGE === 'teaching' || PAGE === 'training') ? '?v=' + Date.now() : ''), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function () { showError('Content could not be loaded. If you opened this file directly from your computer, run it through GitHub Pages or a local web server instead.'); });
