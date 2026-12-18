@@ -2100,7 +2100,7 @@
         },
         {
           "title": "Interactive Soil Carbon Modelling",
-          "visible": true,
+          "visible": false,
           "duration": "Focused workshop · 2–3 hours",
           "level": "Introductory–intermediate",
           "delivery": "Online or on-site · by arrangement",
