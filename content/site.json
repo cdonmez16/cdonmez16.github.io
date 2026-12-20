@@ -974,6 +974,30 @@
           }
         },
         {
+          "category": "Research platforms & data infrastructures",
+          "status": "",
+          "name": "LTE2LL — Linking Long-Term Field Experiments and Living Labs",
+          "role": "My role: Concept and tool development (Under development))",
+          "text": "An emerging approach to contextualise long-term field experimental evidence for Living Labs through environmental similarity, evidence assessment, research-gap analysis and stakeholder perspectives.",
+          "tags": [
+            "Living Labs",
+            "Evidence transfer",
+            "Participatory assessment"
+          ],
+          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-11-53-11-mwul8k83.png",
+          "featured": false,
+          "attachments": [],
+          "buttons": [],
+          "video": {
+            "source": "mp4",
+            "mp4": "assets/uploads/2026/lte2ll-cinematic-demo-final.mp4",
+            "youtube": "",
+            "label": "Watch demo",
+            "format": "vertical",
+            "visible": true
+          }
+        },
+        {
           "name": "BonaRes Repository",
           "role": "Scientific contributor & co-author of the repository paper",
           "text": "A research data infrastructure providing access to more than 2,000 soil-related data and metadata records, supporting FAIR data management and reuse in agricultural and environmental research. My contributions focus on geospatial data reuse, metadata interoperability and scientific feedback to support the repository's further development.",
@@ -1037,30 +1061,6 @@
               "style": "ghost"
             }
           ]
-        },
-        {
-          "category": "Research platforms & data infrastructures",
-          "status": "",
-          "name": "LTE2LL — Linking Long-Term Field Experiments and Living Labs",
-          "role": "My role: Concept and tool development (Under development))",
-          "text": "An emerging approach to contextualise long-term field experimental evidence for Living Labs through environmental similarity, evidence assessment, research-gap analysis and stakeholder perspectives.",
-          "tags": [
-            "Living Labs",
-            "Evidence transfer",
-            "Participatory assessment"
-          ],
-          "image": "assets/uploads/2026/ekran-resmi-2026-11-24-11-53-11-mwul8k83.png",
-          "featured": false,
-          "attachments": [],
-          "buttons": [],
-          "video": {
-            "source": "mp4",
-            "mp4": "assets/uploads/2026/lte2ll-cinematic-demo-final.mp4",
-            "youtube": "",
-            "label": "Watch demo",
-            "format": "vertical",
-            "visible": true
-          }
         },
         {
           "category": "Research platforms & data infrastructures",
