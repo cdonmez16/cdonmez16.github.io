@@ -950,7 +950,7 @@
         {
           "category": "Research platforms & data infrastructures",
           "status": "",
-          "name": "SuitLTE-AI - GeoAI/ML-based suitability modelling for long-term field experiments",
+          "name": "LTEsuit-X - GeoAI/ML-based suitability modelling for long-term field experiments",
           "role": "Concept and development",
           "text": "An interactive geospatial modelling tool integrating participatory multi-criteria decision analysis (MCDA), machine learning and agentic GIS to identify research priority areas for long-term field experiments under current and future environmental conditions. The code can be shared upon request.",
           "tags": [
@@ -990,7 +990,7 @@
           "buttons": [],
           "video": {
             "source": "mp4",
-            "mp4": "assets/uploads/2026/lte2ll-cinematic-demo-final-mxvy0sjp.mp4",
+            "mp4": "assets/uploads/2026/lte2ll-cinematic-demo-final-mxyi8087.mp4",
             "youtube": "",
             "label": "Watch demo",
             "format": "vertical",
